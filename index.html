@@ -614,6 +614,10 @@ ol.steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:4
 .mtoast[hidden]{display:none}
 .mtoast b{display:block;font-weight:600}.mtoast span{display:block;font-weight:600;color:#cfe0ff;overflow-wrap:anywhere}.mtoast i{display:block;font-style:normal;color:#dbe6fb;font-size:13.5px;margin-top:4px}
 .ctee td a{color:var(--blue2)}
+/* unconfirmed dates: month block, no question mark */
+.v-up.maybe{background:var(--soft);border-style:solid}
+.v-up.maybe .dd{background:var(--blue);color:#fff;outline:0}.v-up.maybe .dd small{color:#cfe0ff}
+.v-up .dd.m{font-size:23px;padding:8px 0 7px;text-transform:uppercase;letter-spacing:.02em}
 
 </style>
 </head>
@@ -1913,7 +1917,7 @@ const evs=[
 const t=new Date(),tIso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const isPast=e=>e[5]&&e[0]<tIso;
-const blk=e=>e[5]?`<span class="dd"><small>${MON[+e[0].slice(5,7)-1]}</small>${+e[0].slice(8,10)}</span>`:`<span class="dd q"><small>${MON[+e[0].slice(5,7)-1]}</small>?</span>`;
+const blk=e=>e[5]?`<span class="dd"><small>${MON[+e[0].slice(5,7)-1]}</small>${+e[0].slice(8,10)}</span>`:`<span class="dd m"><small>${e[0].slice(0,4)}</small>${MON[+e[0].slice(5,7)-1]}</span>`;
 const upc=evs.filter(e=>!isPast(e));
 const hc=upc.slice(0,3).map(e=>`<a class="v-up${e[5]?'':' maybe'}" href="#calendar">${blk(e)}<span><b>${e[3]}</b><i>${e[1]}</i></span></a>`).join('');
 for(const id of ['homecal','homecal2']){const el=document.getElementById(id);if(el)el.innerHTML=hc}
