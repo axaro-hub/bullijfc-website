@@ -1,4 +1,4 @@
-"""Fetch the latest Bulli Junior FC Facebook posts and write news.json for the home page.
+"""Fetch the latest Bulli Junior FC Facebook posts and write news.json for the home and News pages.
 Runs on GitHub on a schedule. Needs the FB_PAGE_TOKEN secret (a Page access token).
 If anything goes wrong it leaves news.json as it is, so the site keeps showing the last good posts."""
 import json, os, sys, urllib.request, urllib.parse
@@ -9,7 +9,7 @@ token = os.environ.get('FB_PAGE_TOKEN', '').strip()
 if not token:
     print('No FB_PAGE_TOKEN set; leaving news.json unchanged.'); sys.exit(0)
 
-q = urllib.parse.urlencode({'fields': 'message,created_time,permalink_url', 'limit': '15', 'access_token': token})
+q = urllib.parse.urlencode({'fields': 'message,created_time,permalink_url', 'limit': '25', 'access_token': token})
 try:
     with urllib.request.urlopen('https://graph.facebook.com/me/posts?' + q, timeout=30) as r:
         data = json.load(r)
@@ -23,7 +23,7 @@ for p in data.get('data', []):
         continue  # skips profile picture and cover updates, which have no text
     t = datetime.strptime(p['created_time'], '%Y-%m-%dT%H:%M:%S%z').astimezone(ZoneInfo('Australia/Sydney'))
     posts.append({'date': f'{t.day} {t:%B %Y}', 'text': msg, 'url': p['permalink_url']})
-    if len(posts) == 3:
+    if len(posts) == 8:
         break
 
 if not posts:
